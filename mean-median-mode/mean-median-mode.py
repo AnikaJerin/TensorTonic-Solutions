@@ -1,13 +1,12 @@
 from collections import Counter
-import numpy as np
 
 def mean_median_mode(x: list) -> dict:
-    """
-    Returns a dictionary with mean, median, and mode.
-    """
-    # Write code here
-    counts = Counter(x)
+    n = len(x)
+    a = sorted(x)
+    counts = Counter(a)
 
-    return {'mean':float(np.mean(x)),
-           'median':float(np.median(x)),
-           'mode':float(min(counts,key=lambda k :(-counts[k],k)))}
+    return {
+        'mean': float(sum(x) / n),
+        'median': (float(a[(n-1)//2]) + float(a[n//2])) / 2,
+        'mode': float(max(counts, key=counts.get))
+    }
