@@ -6,7 +6,8 @@ def bernoulli_pmf_and_moments(x: list, p: float) -> dict:
     """
     # Write code here
     # x = np.asarray(x)
+    q = 1.0 - p
 
-    return{'pmf':np.array([1-p,p])[x],
+    return{'pmf':np.where(x,p,q),
           'mean':p,
           'variance':p*(1-p)}
