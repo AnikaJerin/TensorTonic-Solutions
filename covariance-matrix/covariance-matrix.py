@@ -9,5 +9,8 @@ def covariance_matrix(X: list) -> np.ndarray:
     X = np.asarray(X, dtype=float)
     n = len(X)
 
-    X -= _reduce(X) * (1 / n)
-    return X.T.dot(X) * (1 / (n - 1))
+    X -= np.add.reduce(X) * (1 / n)
+    cov = X.T.dot(X)
+    cov *= 1 / (n - 1)
+
+    return cov
