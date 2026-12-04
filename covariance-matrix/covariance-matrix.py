@@ -1,13 +1,13 @@
 import numpy as np
+_reduce = np.add.reduce
 
 def covariance_matrix(X: list) -> np.ndarray:
     """
     Returns the covariance matrix as a NumPy array.
     """
     # Write code here
-    X = np.asarray(X, dtype=np.float64)
-    N = X.shape[0]
+    X = np.asarray(X, dtype=float)
+    n = len(X)
 
-    X_c = X - np.mean(X, axis=0)
-
-    return (X_c.T @ X_c) / (N - 1)
+    X -= _reduce(X) * (1 / n)
+    return X.T.dot(X) * (1 / (n - 1))
