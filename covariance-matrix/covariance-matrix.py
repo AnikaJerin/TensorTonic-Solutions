@@ -1,5 +1,5 @@
 import numpy as np
-_reduce = np.add.reduce
+# _reduce = np.add.reduce
 
 def covariance_matrix(X: list) -> np.ndarray:
     """
