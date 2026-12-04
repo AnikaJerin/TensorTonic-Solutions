@@ -6,11 +6,8 @@ def covariance_matrix(X: list) -> np.ndarray:
     Returns the covariance matrix as a NumPy array.
     """
     # Write code here
-    X = np.asarray(X, dtype=float)
+    X = np.asarray(X, dtype=float, order='F')
     n = len(X)
 
     X -= np.add.reduce(X) * (1 / n)
-    cov = X.T.dot(X)
-    cov *= 1 / (n - 1)
-
-    return cov
+    return X.T.dot(X) * (1 / (n - 1))
