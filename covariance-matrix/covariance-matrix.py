@@ -6,7 +6,5 @@ def covariance_matrix(X: list) -> np.ndarray:
     """
     # Write code here
     X = np.asarray(X, dtype=np.float64)
-    n = len(X)
-
-    X -= np.add.reduce(X, axis=0) * (1 / n)
-    return np.dot(X.T, X) * (1 / (n - 1))
+    X -= X.mean(axis=0)
+    return X.T.dot(X) / (X.shape[0] - 1)
